@@ -33,7 +33,7 @@ describe('every page renders with its SEO tags', () => {
       await new Promise((r) => setTimeout(r, 0));
       expect(document.title).toContain(route.title.split(' - ')[0]);
       expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
-        route.path === '/' ? 'https://flappyhop.netlify.app/' : `https://flappyhop.netlify.app${route.path}`
+        route.path === '/' ? 'https://flappyhop.vercel.app/' : `https://flappyhop.vercel.app${route.path}`
       );
     });
   }
