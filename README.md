@@ -2,7 +2,7 @@
 
 A free one-tap game about a little frog and a moonlit pond.
 
-Play it at **[flappyhop.netlify.app](https://flappyhop.netlify.app)**
+Play it at **[flappyhop.vercel.app](https://flappyhop.vercel.app)**
 
 ![FlappyHop: Hop through the moonlit pond.](public/og-image.png)
 
