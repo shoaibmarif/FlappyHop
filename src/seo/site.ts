@@ -5,7 +5,7 @@
  */
 export const SITE = {
   name: 'FlappyHop',
-  url: 'https://flappyhop.netlify.app',
+  url: 'https://flappyhop.vercel.app',
   defaultDescription:
     'FlappyHop is a free one-tap game: hop a little frog through a moonlit pond, bounce off lily pads, catch fireflies and unlock new frogs. Works on phones and computers.',
   locale: 'en_US',
