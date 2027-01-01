@@ -12,24 +12,24 @@ const formatTime = (s: number) => (s < 3600 ? `${Math.round(s / 60)} min` : `${(
 
 export const StatsPage: React.FC = () => {
   const { stats } = useApp();
-  const tiles: [string, string, string][] = [
-    ['Best run', String(stats.best), 'bg-firefly/15'],
-    ['Runs', stats.games.toLocaleString('en-US'), 'bg-water/15'],
-    ['Gaps passed', stats.totalGates.toLocaleString('en-US'), 'bg-reed/15'],
-    ['Fireflies', stats.totalFlies.toLocaleString('en-US'), 'bg-moon/20'],
-    ['Best combo', `×${stats.bestCombo}`, 'bg-lotus/15'],
-    ['Pad bounces', stats.padBounces.toLocaleString('en-US'), 'bg-reed/15'],
-    ['Daily streak', String(liveStreak(stats)), 'bg-ember/15'],
-    ['Time hopping', formatTime(stats.seconds), 'bg-water/15'],
+  const tiles: [string, string][] = [
+    ['Best run', String(stats.best)],
+    ['Runs', stats.games.toLocaleString('en-US')],
+    ['Gaps passed', stats.totalGates.toLocaleString('en-US')],
+    ['Fireflies', stats.totalFlies.toLocaleString('en-US')],
+    ['Best combo', `×${stats.bestCombo}`],
+    ['Pad bounces', stats.padBounces.toLocaleString('en-US')],
+    ['Daily streak', String(liveStreak(stats))],
+    ['Time hopping', formatTime(stats.seconds)],
   ];
   const totalEnds = Object.values(stats.causes).reduce((a, b) => a + b, 0);
   const unlocked = ACHIEVEMENTS.filter((a) => stats.achievements[a.id]).length;
 
   return (
     <ContentPage path="/stats" eyebrow="Saved on this device" wide>
-      <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {tiles.map(([k, v, tint]) => (
-          <div key={k} className={`rounded-[24px] p-4 ${tint}`}>
+      <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-rim bg-rim sm:grid-cols-4">
+        {tiles.map(([k, v]) => (
+          <div key={k} className="bg-leaf p-4">
             <dt className="text-sm font-bold text-ink-2">{k}</dt>
             <dd suppressHydrationWarning className="mt-1 font-display text-3xl font-bold">{v}</dd>
           </div>
@@ -76,7 +76,7 @@ export const StatsPage: React.FC = () => {
             const at = stats.achievements[a.id];
             return (
               <li key={a.id} className={`lily flex items-center gap-3 p-3 ${at ? '' : 'opacity-50 grayscale'}`}>
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-pond-2 text-2xl" aria-hidden="true">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-pond-2 text-2xl" aria-hidden="true">
                   {a.icon}
                 </span>
                 <span>

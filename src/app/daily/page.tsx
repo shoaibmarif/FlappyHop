@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Daily } from '../../views/Daily';
+import { dailyPond } from '../../game/progress';
 import { getRouteMeta } from '../../seo/routes';
 import { routeToMetadata, appJsonLd } from '../../seo/head';
 
@@ -14,7 +15,7 @@ export default function Page() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <Daily />
+      <Daily initial={dailyPond()} />
     </>
   );
 }

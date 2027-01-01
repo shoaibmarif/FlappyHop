@@ -6,7 +6,7 @@ import { SITE } from '../seo/site';
 import { openConsentSettings } from '../lib/consent';
 
 export const Privacy: React.FC = () => (
-  <ContentPage path="/privacy" eyebrow="Last updated 7 November 2026" intro="Short version: no accounts, your progress lives on your own device, and we use Google Analytics to count visits. You can opt out at any time.">
+  <ContentPage path="/privacy" eyebrow="Last updated 1 January 2027" intro="Short version: no accounts, your progress lives on your own device, and we use Google Analytics to count visits. You can opt out at any time.">
     <div className="prose-pond">
       <h2>What stays on your device</h2>
       <p>
@@ -35,9 +35,14 @@ export const Privacy: React.FC = () => (
 
       <h2>Other services</h2>
       <ul>
-        <li>The site is hosted on Netlify, which keeps standard server logs (such as IP addresses) for security and reliability.</li>
-        <li>Fonts load from Google Fonts.</li>
+        <li>The site is hosted on Vercel, which keeps standard server logs (such as IP addresses) for security and reliability.</li>
+        <li>Fonts are served from this site. Nothing is requested from Google Fonts.</li>
       </ul>
+
+      <h2>Sponsor links</h2>
+      <p>
+        We link to our sponsors, ToolEnhancer and CalcDigit. These are ordinary links: nothing from those sites loads on FlappyHop. Once you follow one, that site’s own privacy policy applies.
+      </p>
 
       <h2>Children</h2>
       <p>

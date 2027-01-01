@@ -1,101 +1,104 @@
 # FlappyHop
 
-A free one-tap game about a little frog and a moonlit pond.
+A free one-tap browser game about a frog crossing a moonlit pond.
 
-Play it at **[flappyhop.vercel.app](https://flappyhop.vercel.app)**
+**Play it: [flappyhop.vercel.app](https://flappyhop.vercel.app)**
 
 ![FlappyHop: Hop through the moonlit pond.](public/og-image.png)
 
-## About
+## Sponsors
 
-Tap and the frog hops. Thread the gaps between hanging willow vines and the reeds growing out of the
-water, bounce off lily pads when you fall, and catch fireflies on the way. It's quick to learn, hard
-to put down, and it runs right in the browser with nothing to install, no ads in the game and no
-account.
+| Sponsor | What it offers |
+| --- | --- |
+| [ToolEnhancer](http://toolenhancer.com/) | Free online tools for images, video, audio and PDFs |
+| [CalcDigit](https://calcdigit.com) | Free online calculators for finance, health and maths |
 
-## Features
+## How it plays
 
-- **One button.** Tap, click, or press Space, ↑ or W to hop. P or Esc pauses.
-- **Lily pads.** Falling into the pond ends a run, unless there's a lily pad under you: it bounces
-  you back up, once, and then sinks.
-- **Fireflies and combos.** Catch fireflies in a quick chain for a combo. Every firefly is saved,
-  and they unlock new frogs.
-- **Glow bugs.** A rare golden bug that shields you from your next crash.
-- **Dragonflies.** From 15 gaps on, they dart across the pond faster than it scrolls.
-- **A changing sky.** Dusk, twilight, night and the northern lights, with the pond speeding up and
-  the gaps narrowing as you go.
-- **Seven frogs** to unlock, from Pip the pond frog to Nova, speckled with stars.
-- **Daily pond.** One course a day, the same for everyone, with a goal to reach and a streak to
-  keep. Share your score without spoiling the course.
-- **Stats and achievements**, including a breakdown of how your runs end.
-- **Drawn in code.** The pond, the frogs and everything in it are drawn on an HTML canvas, and the
-  sounds are made with the Web Audio API, so there are no images or audio files to download.
-- **Night and day themes**, reduced motion, and sharp graphics on high-density screens.
+Tap and the frog hops. Steer it through the gaps between the willow vines and the reeds, and catch
+fireflies on the way. There is nothing to install and no account.
+
+| Action | Control |
+| --- | --- |
+| Hop | Tap, click, Space, ↑ or W |
+| Pause | P or Esc |
+
+- **Lily pads:** falling into the pond ends the run unless a pad is under you. It bounces you back
+  up once, then sinks.
+- **Fireflies:** catch several quickly for a combo. They are saved and unlock new frogs.
+- **Glow bugs:** a rare golden bug shields you from your next crash.
+- **Dragonflies:** they appear from 15 gaps on and move faster than the pond scrolls.
+- **Difficulty:** the pond speeds up and the gaps narrow as the sky goes from dusk to northern lights.
+- **Seven frogs** to unlock, from Pip to Nova.
+- **Daily pond:** one course a day, the same for everyone, with a goal and a streak.
+- **Stats and achievements**, including how your runs end.
+- **Settings:** night and day themes, sound and reduced motion.
+
+Progress is saved in your browser.
 
 ## Run it locally
 
 You need [Node.js](https://nodejs.org/) 20 or newer.
 
 ```bash
-git clone https://github.com/shoaibmarif/flappyhop.git
-cd flappyhop
+git clone https://github.com/shoaibmarif/FlappyHop.git
+cd FlappyHop
 npm install
 npm run dev
 ```
 
 Then open <http://localhost:3000>.
 
-### Scripts
-
 | Command | What it does |
 | --- | --- |
-| `npm run dev` | Start the Next.js development server with Turbopack |
-| `npm run build` | Build the optimized production application with Next.js |
-| `npm run start` | Start the Next.js production server locally |
-| `npm test` | Run the tests (Vitest) |
-
-The Next.js App Router automatically generates prerendered static pages with per-page metadata, Open Graph / Twitter cards, JSON-LD structured data, plus dynamic `/sitemap.xml` and `/robots.txt`.
+| `npm run dev` | Start the development server |
+| `npm run build` | Build for production |
+| `npm run start` | Serve the production build |
+| `npm test` | Run the tests |
 
 ## Project structure
 
 ```text
 src/
-  app/                Next.js App Router: layouts, pages, sitemap, robots, not-found
-  game/world.ts       The rules: a pure step function for the frog, gaps, pads, fireflies and dragonflies
-  game/render.ts      Draws the pond on a canvas
-  game/progress.ts    Frogs, stats, achievements and the daily pond
-  hooks/usePond.ts    The game loop: input, timing, sounds
-  components/game/    The game screen and frog portraits
-  components/         Layout, dialogs and small UI pieces
-  context/            Settings, stats and notifications shared across the app
-  views/              Page view components
-  seo/                Site config, per-page SEO metadata and structured data
-  utils/              Sounds and saved data
-  __tests__/          Engine, progress, hosting and render tests for every page
+  app/                   Routes, layout, sitemap, robots and not-found
+  views/                 The content of each page
+  game/world.ts          Game rules: frog, gaps, pads, fireflies, dragonflies
+  game/render.ts         Draws the pond on a canvas
+  game/progress.ts       Frogs, stats, achievements and the daily pond
+  hooks/usePond.ts       Game loop: input, timing and sounds
+  components/game/       Game screen and frog portraits
+  components/sponsors/   Sponsor card and footer links
+  components/            Layout, dialogs and small UI pieces
+  context/               Settings, stats and notifications
+  lib/sponsors.ts        Sponsor names, links and descriptions
+  seo/                   Site config, page metadata and structured data
+  utils/                 Sounds and saved data
+  __tests__/             Tests
 ```
 
-Good places to start:
+Where to change things:
 
 - **Physics and difficulty:** the constants at the top of `src/game/world.ts`
 - **Frogs and achievements:** `src/game/progress.ts`
 - **Colours and fonts:** the tokens at the top of `src/index.css`
 - **Name, domain and links:** `src/seo/site.ts`
+- **Sponsors:** `src/lib/sponsors.ts`
 
-## Tech stack
+## Built with
 
-Next.js (App Router), React 19, TypeScript, Tailwind CSS 4, HTML canvas, the Web Audio API and Vitest.
-Hosted on Netlify / Vercel.
+Next.js, React 19, TypeScript, Tailwind CSS 4 and Vitest. The pond and frogs are drawn on an HTML
+canvas, and the sounds are made with the Web Audio API.
 
 ## Deploying
 
-Connect the repository to Netlify or Vercel. `netlify.toml` sets the build command (`npm run build`) with `@netlify/plugin-nextjs`. Redirects and security headers are configured in `next.config.ts`. If you use a
-different domain, update `url` in `src/seo/site.ts`.
+The live site runs on Vercel. Connect the repository there and it builds with the default Next.js
+settings. `netlify.toml` is included for hosting on Netlify. Redirects and security headers are in
+`next.config.ts`. For a different domain, change `url` in `src/seo/site.ts`.
 
 ## Contributing
 
-Bug reports and ideas for new frogs or pond creatures are welcome. Please
-[open an issue](https://github.com/shoaibmarif/flappyhop/issues) first for anything big, and run
-`npm test` and `npm run build` before sending a pull request.
+Bug reports and ideas are welcome. [Open an issue](https://github.com/shoaibmarif/FlappyHop/issues)
+before starting anything big, and run `npm test` and `npm run build` before sending a pull request.
 
 ## Author
 
@@ -103,5 +106,4 @@ Made by **Shoaib Arif**
 
 - Portfolio: [shoaibarif.vercel.app](https://shoaibarif.vercel.app/)
 - LinkedIn: [linkedin.com/in/shoaibmarif](https://www.linkedin.com/in/shoaibmarif/)
-- GitHub: [@shoaibmarif](https://github.com/shoaibmarif)
 - Email: [shoaibmuhammadarif@gmail.com](mailto:shoaibmuhammadarif@gmail.com)

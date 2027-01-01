@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useId, useState } from 'react';
-import { Plus } from 'lucide-react';
+import { Minus, Plus } from 'lucide-react';
 
 export interface AccordionEntry {
   question: string;
@@ -24,13 +24,13 @@ export const Accordion: React.FC<{ items: AccordionEntry[] }> = ({ items }) => {
     });
 
   return (
-    <div className="space-y-3">
+    <div className="lily divide-y divide-rim">
       {items.map((item, i) => {
         const isOpen = open.has(i);
         const btnId = `${baseId}-q${i}`;
         const panelId = `${baseId}-a${i}`;
         return (
-          <div key={item.question} className={`lily !rounded-2xl transition-[border-color] duration-300 ${isOpen ? '!border-lotus/50' : ''}`}>
+          <div key={item.question}>
             <h3 className="m-0 font-sans text-base">
               <button
                 id={btnId}
@@ -41,14 +41,11 @@ export const Accordion: React.FC<{ items: AccordionEntry[] }> = ({ items }) => {
                 className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-bold text-ink"
               >
                 <span>{item.question}</span>
-                <span
-                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-[transform,background-color,color] duration-300 ${
-                    isOpen ? 'rotate-45 bg-lotus text-white' : 'bg-pond-2 text-lotus'
-                  }`}
-                  aria-hidden="true"
-                >
-                  <Plus className="h-4 w-4" strokeWidth={2.5} />
-                </span>
+                {isOpen ? (
+                  <Minus className="h-5 w-5 shrink-0 text-muted" aria-hidden="true" />
+                ) : (
+                  <Plus className="h-5 w-5 shrink-0 text-muted" aria-hidden="true" />
+                )}
               </button>
             </h3>
             <div

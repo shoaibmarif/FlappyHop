@@ -47,11 +47,11 @@ export const Modal: React.FC<ModalProps> = ({ open, onClose, title, subtitle, ch
 
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <div className="animate-fade-in fixed inset-0 bg-ink/50 backdrop-blur-sm" onClick={onClose} aria-hidden="true" />
+      <div className="animate-fade-in fixed inset-0 bg-black/60" onClick={onClose} aria-hidden="true" />
       <div
         ref={panelRef}
         tabIndex={-1}
-        className="lily animate-pop relative w-full max-w-lg overflow-hidden p-6 sm:p-7 focus:outline-none"
+        className="lily relative w-full max-h-[calc(100dvh-2rem)] max-w-lg overflow-y-auto p-6 sm:p-7 focus:outline-none"
       >
         <div className="mb-4 flex items-start justify-between gap-4">
           <div>
@@ -63,7 +63,7 @@ export const Modal: React.FC<ModalProps> = ({ open, onClose, title, subtitle, ch
           <button
             type="button"
             onClick={onClose}
-            className="-mr-2 -mt-1 flex h-11 w-11 items-center justify-center rounded-full text-muted transition-colors hover:bg-pond-2 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-firefly"
+            className="-mr-2 -mt-1 flex h-11 w-11 items-center shrink-0 justify-center rounded-lg text-muted transition-colors hover:bg-pond-2 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-firefly"
             aria-label="Close dialog"
           >
             <X className="h-5 w-5" aria-hidden="true" />

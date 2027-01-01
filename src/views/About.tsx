@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { ContentPage } from '../components/layout/ContentPage';
+import { SponsorLinks } from '../components/sponsors/SponsorLinks';
 import { SITE } from '../seo/site';
 
 export const About: React.FC = () => (
@@ -25,6 +26,10 @@ export const About: React.FC = () => (
         <li>No account, no ads in the game, nothing to install. Your progress stays in your browser.</li>
       </ul>
 
+      <h2>Sponsors</h2>
+      <p>Two sites sponsor FlappyHop:</p>
+      <SponsorLinks />
+
       <h2>Who makes it</h2>
       <p>
         FlappyHop is built by{' '}
@@ -46,7 +51,7 @@ export const About: React.FC = () => (
           LinkedIn: <a href={SITE.author.linkedin} target="_blank" rel="noopener noreferrer">linkedin.com/in/shoaibmarif</a>
         </li>
         <li>
-          GitHub: <a href={SITE.author.github} target="_blank" rel="noopener noreferrer">github.com/shoaibmarif</a>
+          GitHub: <a href={SITE.repo} target="_blank" rel="noopener noreferrer">github.com/shoaibmarif/FlappyHop</a>
         </li>
       </ul>
       <p>

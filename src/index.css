@@ -15,7 +15,7 @@
   --color-leaf: #ffffff;
   --color-ink: #10302a;
   --color-ink-2: #3c5e56;
-  --color-muted: #6b8a83;
+  --color-muted: #55736c;
   --color-rim: #cfe5d8;
 
   --color-firefly: #6a9a00;
@@ -63,12 +63,6 @@
     -webkit-font-smoothing: antialiased;
     min-height: 100vh;
     overflow-x: hidden;
-    /* Moonlight, firefly glow and a few ripples on the water. */
-    background-image:
-      radial-gradient(38rem 24rem at 85% -6%, color-mix(in srgb, var(--color-moon-glow) 22%, transparent), transparent 70%),
-      radial-gradient(40rem 26rem at 5% 30%, color-mix(in srgb, var(--color-water-glow) 14%, transparent), transparent 70%),
-      radial-gradient(36rem 24rem at 60% 105%, color-mix(in srgb, var(--color-firefly-glow) 10%, transparent), transparent 70%);
-    background-attachment: fixed;
   }
   #root {
     min-height: 100vh;
@@ -103,15 +97,11 @@
 }
 
 @layer components {
-  /* Lily pad panels: very round, with a soft shadow on the water. */
+  /* Panels: flat, with a thin border. */
   .lily {
     background: var(--color-leaf);
     border: 1px solid var(--color-rim);
-    border-radius: 28px;
-    box-shadow: 0 18px 40px -26px rgb(4 40 40 / 0.45);
-  }
-  .dark .lily {
-    box-shadow: 0 18px 44px -24px rgb(0 0 0 / 0.75), inset 0 1px 0 rgb(255 255 255 / 0.04);
+    border-radius: 10px;
   }
 
   .glow-text {
@@ -125,24 +115,20 @@
     justify-content: center;
     gap: 0.5rem;
     height: 2.9rem;
-    padding: 0 1.35rem;
-    border-radius: 999px;
+    padding: 0 1.25rem;
+    border-radius: 8px;
     font-family: var(--font-display);
     font-weight: 600;
     font-size: 1rem;
     white-space: nowrap;
-    transition: transform 0.15s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.2s ease, background-color 0.2s ease;
+    transition: filter 0.15s ease, border-color 0.15s ease;
   }
   .btn:hover {
-    transform: translateY(-2px) scale(1.02);
-  }
-  .btn:active {
-    transform: translateY(1px) scale(0.97);
+    filter: brightness(0.96);
   }
   .btn-glow {
     color: #10302a;
     background: var(--color-firefly-glow);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-firefly-glow) 25%, transparent), 0 10px 28px -10px color-mix(in srgb, var(--color-firefly-glow) 90%, transparent);
   }
   .btn-ghost {
     color: var(--color-ink);
@@ -163,8 +149,8 @@
     align-items: center;
     gap: 0.4rem;
     height: 2.1rem;
-    padding: 0 0.85rem;
-    border-radius: 999px;
+    padding: 0 0.75rem;
+    border-radius: 6px;
     border: 1px solid var(--color-rim);
     background: var(--color-leaf);
     font-size: 0.85rem;
@@ -215,12 +201,11 @@
     content: "";
     position: absolute;
     left: 0.25rem;
-    top: 0.62em;
-    width: 0.6rem;
-    height: 0.6rem;
+    top: 0.7em;
+    width: 0.4rem;
+    height: 0.4rem;
     border-radius: 999px;
-    background: var(--color-firefly-glow);
-    box-shadow: 0 0 10px var(--color-firefly-glow);
+    background: var(--color-reed);
   }
   .prose-pond ol {
     list-style: decimal;
@@ -241,7 +226,7 @@
     font-size: 0.85em;
     background: var(--color-pond-2);
     border: 1px solid var(--color-rim);
-    border-radius: 8px;
+    border-radius: 4px;
     padding: 0.05em 0.45em;
   }
 }
@@ -258,7 +243,7 @@
 @keyframes rise-in {
   from {
     opacity: 0;
-    transform: translateY(16px) scale(0.97);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -279,39 +264,14 @@
     transform: translate(-50%, -46px) scale(1);
   }
 }
-@keyframes bob {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-@keyframes ripple {
-  from {
-    transform: scale(0.6);
-    opacity: 0.7;
-  }
-  to {
-    transform: scale(1.6);
-    opacity: 0;
-  }
-}
 .animate-fade-in {
   animation: fade-in 0.2s ease-out both;
 }
 .animate-rise-in {
-  animation: rise-in 0.35s cubic-bezier(0.2, 1.2, 0.4, 1) both;
+  animation: rise-in 0.2s ease-out both;
 }
 .animate-pop-up {
   animation: pop-up 0.9s ease-out forwards;
-}
-.animate-bob {
-  animation: bob 2.4s ease-in-out infinite;
-}
-.animate-ripple {
-  animation: ripple 2.6s ease-out infinite;
 }
 
 .reduced-motion *,

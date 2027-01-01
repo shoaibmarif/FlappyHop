@@ -6,15 +6,18 @@ import { PondGame } from '../components/game/PondGame';
 import { GamePage } from '../components/game/GamePage';
 import { dailyPond, formatCountdown, msUntilTomorrow } from '../game/progress';
 
-export const Daily: React.FC = () => {
-  const [today, setToday] = useState(() => dailyPond());
+// `initial` is the pond from build time, so the first render matches the static HTML.
+export const Daily: React.FC<{ initial?: ReturnType<typeof dailyPond> }> = ({ initial }) => {
+  const [today, setToday] = useState(initial ?? dailyPond);
   const [ms, setMs] = useState(() => msUntilTomorrow());
   useEffect(() => {
-    const id = window.setInterval(() => {
+    const tick = () => {
       setMs(msUntilTomorrow());
       const now = dailyPond();
       if (now.key !== today.key) setToday(now);
-    }, 1000);
+    };
+    tick();
+    const id = window.setInterval(tick, 1000);
     return () => window.clearInterval(id);
   }, [today.key]);
 

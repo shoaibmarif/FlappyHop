@@ -3,10 +3,11 @@
 import React from 'react';
 import Link from 'next/link';
 import { ContentPage } from '../components/layout/ContentPage';
+import { SponsorLinks } from '../components/sponsors/SponsorLinks';
 import { SITE } from '../seo/site';
 
 export const Terms: React.FC = () => (
-  <ContentPage path="/terms" eyebrow="Last updated 7 November 2026" intro="By using FlappyHop you agree to these terms. They’re short, and written to be read.">
+  <ContentPage path="/terms" eyebrow="Last updated 1 January 2027" intro="By using FlappyHop you agree to these terms. They’re short, and written to be read.">
     <div className="prose-pond">
       <h2>Using FlappyHop</h2>
       <p>FlappyHop is a free game for personal entertainment. Play as much as you like. Please don’t try to break it, overload it or use it for anything unlawful.</p>
@@ -29,6 +30,11 @@ export const Terms: React.FC = () => (
         </a>
         . The name FlappyHop, the logo and the written content on this site belong to {SITE.author.name}.
       </p>
+
+      <h2>Sponsors and other sites</h2>
+      <p>FlappyHop is sponsored by:</p>
+      <SponsorLinks />
+      <p>We don’t run those sites and aren’t responsible for what’s on them. Their own terms apply when you visit.</p>
 
       <h2>Liability</h2>
       <p>To the extent the law allows, we aren’t liable for any loss from using FlappyHop, including a broken daily streak, painful as that is.</p>

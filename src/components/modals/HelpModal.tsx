@@ -20,7 +20,7 @@ export const HelpModal: React.FC<{ open: boolean; onClose: () => void }> = ({ op
     <ol className="space-y-4">
       {STEPS.map((s) => (
         <li key={s.title} className="flex gap-3">
-          <span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-pond-2">
+          <span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-pond-2">
             {s.icon === 'frog' ? <FrogBadge skin={FROGS[0]} size={48} /> : <PondSprite kind={s.icon} width={s.icon === 'gap' ? 26 : 56} />}
           </span>
           <span>

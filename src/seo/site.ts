@@ -20,8 +20,8 @@ export const SITE = {
     linkedin: 'https://www.linkedin.com/in/shoaibmarif/',
     email: 'shoaibmuhammadarif@gmail.com',
   },
-  repo: 'https://github.com/shoaibmarif/flappyhop',
-  issues: 'https://github.com/shoaibmarif/flappyhop/issues',
+  repo: 'https://github.com/shoaibmarif/FlappyHop',
+  issues: 'https://github.com/shoaibmarif/FlappyHop/issues',
 } as const;
 
 export const absoluteUrl = (path: string): string => (path === '/' ? `${SITE.url}/` : `${SITE.url}${path}`);

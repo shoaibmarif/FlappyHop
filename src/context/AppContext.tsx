@@ -1,7 +1,8 @@
 'use client';
 
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { loadSettings, loadStats, resetStats, saveSettings, saveStats, type Settings } from '../utils/storage';
+import { DEFAULT_SETTINGS, loadSettings, loadStats, resetStats, saveSettings, saveStats, type Settings } from '../utils/storage';
+import { useHydrated } from '../hooks/useHydrated';
 import { EMPTY_STATS, recordRun, type RunOutcome, type RunRecord, type Stats } from '../game/progress';
 import { sound } from '../utils/sound';
 
@@ -40,6 +41,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [modal, setModal] = useState<Modal>(null);
   const [toasts, setToasts] = useState<Toast[]>([]);
   const [osDark, setOsDark] = useState(systemDark);
+
+  // The server can't see saved data, so the first render must show defaults to match its HTML.
+  const hydrated = useHydrated();
 
   const isDark = settings.theme === 'dark' || (settings.theme === 'system' && osDark);
 
@@ -103,11 +107,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const value = useMemo<AppContextValue>(
     () => ({
-      settings,
+      settings: hydrated ? settings : DEFAULT_SETTINGS,
       updateSettings,
-      isDark,
+      isDark: hydrated ? isDark : DEFAULT_SETTINGS.theme === 'dark',
       toggleTheme,
-      stats,
+      stats: hydrated ? stats : EMPTY_STATS,
       record,
       clearProgress,
       modal,
@@ -117,7 +121,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       pushToast,
       dismissToast,
     }),
-    [settings, updateSettings, isDark, toggleTheme, stats, record, clearProgress, modal, toasts, pushToast, dismissToast]
+    [hydrated, settings, updateSettings, isDark, toggleTheme, stats, record, clearProgress, modal, toasts, pushToast, dismissToast]
   );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

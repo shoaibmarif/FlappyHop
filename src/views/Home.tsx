@@ -70,7 +70,7 @@ export const Home: React.FC = () => {
               }`}
             >
               <div className={`shrink-0 self-start ${g.kind === 'gap' ? 'w-12 sm:w-16' : 'w-20 sm:w-[120px]'}`}>
-                <PondSprite kind={g.kind} width={g.kind === 'gap' ? 64 : 120} fluid className="rounded-2xl" />
+                <PondSprite kind={g.kind} width={g.kind === 'gap' ? 64 : 120} fluid className="rounded-lg" />
               </div>
               <div>
                 <dt className="font-display text-xl font-semibold">
@@ -83,8 +83,8 @@ export const Home: React.FC = () => {
         </dl>
       </section>
 
-      <section aria-labelledby="sky-heading" className="mx-auto mt-24 max-w-5xl">
-        <div className="grid items-end gap-6 md:grid-cols-[1fr_2fr]">
+      <section aria-labelledby="sky-heading" className="mx-auto mt-16 max-w-5xl">
+        <div className="grid items-start gap-6 md:grid-cols-[1fr_2fr]">
           <div>
             <h2 id="sky-heading" className="text-3xl font-semibold sm:text-4xl">
               The sky keeps score
@@ -95,11 +95,9 @@ export const Home: React.FC = () => {
             </p>
           </div>
           <ol className="relative grid grid-cols-4 gap-2 sm:gap-4">
-            <span className="absolute inset-x-4 bottom-[3.15rem] h-px bg-rim" aria-hidden="true" />
             {SKIES.map((s) => (
               <li key={s.name} className="relative flex min-w-0 flex-col items-center text-center">
-                <PondSprite kind="sky" score={s.score} width={132} fluid className="rounded-2xl" label={`${s.name} sky`} />
-                <span className="relative z-10 mt-3 h-3 w-3 rounded-full border-2 border-pond bg-firefly" aria-hidden="true" />
+                <PondSprite kind="sky" score={s.score} width={132} fluid className="rounded-lg" label={`${s.name} sky`} />
                 <span className="mt-2 font-display font-semibold">{s.name}</span>
                 <span className="text-xs leading-4 text-muted">{s.note}</span>
               </li>
@@ -108,7 +106,7 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
-      <section aria-labelledby="frogs-heading" className="mx-auto mt-24 max-w-5xl">
+      <section aria-labelledby="frogs-heading" className="mx-auto mt-16 max-w-5xl">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <h2 id="frogs-heading" className="text-3xl font-semibold sm:text-4xl">
             Seven frogs, one pond
@@ -124,7 +122,6 @@ export const Home: React.FC = () => {
             return (
               <li key={f.id} className="flex w-24 flex-col items-center text-center">
                 <div className="relative flex h-20 w-20 items-end justify-center">
-                  <span className="absolute bottom-0 h-5 w-20 rounded-[50%] bg-reed/50" aria-hidden="true" />
                   <FrogBadge skin={f} size={64} className={`relative -mb-1 ${unlocked ? '' : 'opacity-40 grayscale'}`} />
                 </div>
                 <span className="mt-2 font-display font-semibold">{f.name}</span>
@@ -135,7 +132,7 @@ export const Home: React.FC = () => {
         </ul>
       </section>
 
-      <section aria-labelledby="faq-heading" className="mx-auto mt-24 grid max-w-5xl gap-8 md:grid-cols-[1fr_2fr]">
+      <section aria-labelledby="faq-heading" className="mx-auto mt-16 grid max-w-5xl gap-8 md:grid-cols-[1fr_2fr]">
         <div>
           <h2 id="faq-heading" className="text-3xl font-semibold sm:text-4xl">
             Questions

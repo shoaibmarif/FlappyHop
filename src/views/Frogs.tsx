@@ -17,7 +17,7 @@ export const Frogs: React.FC = () => {
       wide
     >
       <p className="mb-6 font-display text-lg">
-        You have caught <span className="glow-text font-bold">{stats.totalFlies.toLocaleString('en-US')}</span> fireflies so far.
+        You have caught <span className="font-bold text-firefly">{stats.totalFlies.toLocaleString('en-US')}</span> fireflies so far.
       </p>
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {FROGS.map((f) => {
@@ -27,8 +27,8 @@ export const Frogs: React.FC = () => {
           return (
             <li key={f.id} className={`lily flex flex-col p-5 ${active ? '!border-firefly' : ''}`}>
               <div className="flex items-center gap-4">
-                <span className="flex h-24 w-24 shrink-0 items-center justify-center rounded-[24px] bg-pond-2">
-                  <FrogBadge skin={f} size={84} className={unlocked ? 'animate-bob' : 'opacity-50 grayscale'} />
+                <span className="flex h-24 w-24 shrink-0 items-center justify-center rounded-lg bg-pond-2">
+                  <FrogBadge skin={f} size={84} className={unlocked ? '' : 'opacity-50 grayscale'} />
                 </span>
                 <div className="min-w-0">
                   <h2 className="text-2xl font-semibold">{f.name}</h2>

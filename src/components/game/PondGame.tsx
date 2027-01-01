@@ -4,6 +4,7 @@ import React, { useCallback, useState } from 'react';
 import Link from 'next/link';
 import { Lock, Pause, Play, RotateCcw, Share2, Shield } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import { useHydrated } from '../../hooks/useHydrated';
 import { usePond } from '../../hooks/usePond';
 import { FROGS, dailyPond, frogById, liveStreak, makeRun, type RunOutcome } from '../../game/progress';
 import type { Cause, World } from '../../game/world';
@@ -39,18 +40,19 @@ interface Result {
 /** One line about today's daily pond, for the home page. */
 const TodayLine: React.FC = () => {
   const { stats } = useApp();
+  const hydrated = useHydrated(); // the static HTML is older than today
   const today = dailyPond();
   const best = stats.daily.best[today.key] ?? 0;
   const streak = liveStreak(stats, today.key);
   return (
-    <Link href="/daily" className="group col-span-2 flex items-center justify-between rounded-2xl bg-pond-2 px-3 py-2.5 text-sm text-ink-2 transition-colors hover:text-ink">
+    <Link href="/daily" className="group col-span-2 flex items-center justify-between rounded-lg bg-pond-2 px-3 py-2.5 text-sm text-ink-2 transition-colors hover:text-ink">
       <span>
-        <strong className="text-ink">Daily pond #{today.number}</strong>
+        <strong className="text-ink">Daily pond{hydrated && ` #${today.number}`}</strong>
         <br />
-        {best >= today.goal ? `Goal reached (${best}/${today.goal})` : `Goal: ${today.goal} gaps${best ? `, best so far ${best}` : ''}`}
+        {!hydrated ? 'A new course every day' : best >= today.goal ? `Goal reached (${best}/${today.goal})` : `Goal: ${today.goal} gaps${best ? `, best so far ${best}` : ''}`}
         {streak > 0 && ` · ${streak}-day streak`}
       </span>
-      <span className="font-display font-semibold text-water transition-transform group-hover:translate-x-0.5" aria-hidden="true">
+      <span className="font-display font-semibold text-water transition-transform" aria-hidden="true">
         →
       </span>
     </Link>
@@ -111,8 +113,8 @@ export const PondGame: React.FC<PondGameProps> = ({ title, seed, daily, showDail
       <h1 id="game-title" className="sr-only">
         {title}
       </h1>
-      <div className="relative mx-auto w-full" style={{ maxWidth: 'min(100%, calc((100dvh - 7.5rem) * 2 / 3))' }}>
-        <div className="relative overflow-hidden rounded-[28px] border border-rim shadow-[0_30px_60px_-30px_rgb(0_0_0/0.7)]">
+      <div className="relative mx-auto w-full" style={{ maxWidth: 'min(100%, calc((100dvh - 11rem) * 2 / 3))' }}>
+        <div className="relative overflow-hidden rounded-lg border border-rim">
           <canvas
             ref={canvasRef}
             className="block aspect-[2/3] w-full touch-none select-none"
@@ -127,11 +129,11 @@ export const PondGame: React.FC<PondGameProps> = ({ title, seed, daily, showDail
           {/* Score */}
           {hud.status !== 'ready' && !result && (
             <div className="pointer-events-none absolute inset-x-0 top-4 flex flex-col items-center">
-              <span className="font-display text-5xl font-bold text-white drop-shadow-[0_3px_0_rgb(0_0_0/0.35)]" aria-live="polite">
+              <span className="font-display text-5xl font-bold text-white" aria-live="polite">
                 {hud.score}
               </span>
-              <span className="mt-1 flex items-center gap-2 rounded-full bg-black/25 px-3 py-0.5 text-sm font-bold text-white backdrop-blur">
-                <span className="h-2 w-2 rounded-full bg-firefly-glow shadow-[0_0_8px_var(--color-firefly-glow)]" aria-hidden="true" />
+              <span className="mt-1 flex items-center gap-2 rounded-md bg-black/50 px-3 py-0.5 text-sm font-bold text-white">
+                <span className="h-2 w-2 rounded-full bg-firefly-glow" aria-hidden="true" />
                 {hud.flies}
                 <span className="sr-only">fireflies</span>
                 {hud.combo > 1 && <span className="text-firefly-glow">×{hud.combo}</span>}
@@ -143,7 +145,7 @@ export const PondGame: React.FC<PondGameProps> = ({ title, seed, daily, showDail
           {pops.map((p) => (
             <span
               key={p.id}
-              className={`animate-pop-up pointer-events-none absolute left-[32%] top-[40%] font-display text-xl font-bold drop-shadow ${
+              className={`animate-pop-up pointer-events-none absolute left-[32%] top-[40%] font-display text-xl font-bold ${
                 p.tone === 'fly' ? 'text-firefly-glow' : p.tone === 'pad' ? 'text-lotus-glow' : 'text-moon-glow'
               }`}
               aria-hidden="true"
@@ -157,7 +159,7 @@ export const PondGame: React.FC<PondGameProps> = ({ title, seed, daily, showDail
             <button
               type="button"
               onClick={() => setPause(true)}
-              className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur hover:bg-black/55 focus-visible:outline-2 focus-visible:outline-white"
+              className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-lg bg-black/50 text-white hover:bg-black/65 focus-visible:outline-2 focus-visible:outline-white"
               aria-label="Pause game (P or Esc)"
             >
               <Pause className="h-5 w-5" aria-hidden="true" />
@@ -167,17 +169,17 @@ export const PondGame: React.FC<PondGameProps> = ({ title, seed, daily, showDail
           {/* Start */}
           {hud.status === 'ready' && (
             <div className="pointer-events-none absolute inset-x-0 bottom-[22%] flex flex-col items-center text-center text-white">
-              <p className="font-display text-3xl font-bold drop-shadow-[0_3px_0_rgb(0_0_0/0.35)] sm:text-4xl" aria-hidden="true">
+              <p className="px-4 font-display text-2xl font-bold sm:text-4xl" aria-hidden="true">
                 {title}
               </p>
-              <p className="mt-2 rounded-full bg-black/30 px-4 py-1.5 text-sm font-bold backdrop-blur">Tap, click or press Space to hop</p>
-              {daily && <p className="mt-2 text-sm font-bold text-moon-glow drop-shadow">Today’s goal: {daily.goal} gaps</p>}
+              <p className="mt-2 rounded-md bg-black/50 px-4 py-1.5 text-sm font-bold">Tap, click or press Space to hop</p>
+              {daily && <p className="mt-2 text-sm font-bold text-moon-glow">Today’s goal: {daily.goal} gaps</p>}
             </div>
           )}
 
           {/* Paused */}
           {paused && (
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#04121a]/60 text-center text-white backdrop-blur-sm">
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#04121a]/60 text-center text-white">
               <p className="font-display text-3xl font-bold">Paused</p>
               <button type="button" className="btn btn-glow" onClick={() => setPause(false)} autoFocus>
                 <Play className="h-4 w-4" aria-hidden="true" /> Keep hopping
@@ -187,13 +189,13 @@ export const PondGame: React.FC<PondGameProps> = ({ title, seed, daily, showDail
 
           {/* Results */}
           {result && (
-            <div className="absolute inset-0 flex items-center justify-center bg-[#04121a]/55 p-4 backdrop-blur-[3px]">
+            <div className="absolute inset-0 flex items-center justify-center bg-[#04121a]/55 p-4">
               <div className="lily animate-rise-in w-full max-w-xs p-5 text-center" role="status">
                 <p className="text-sm font-bold text-ink-2">{result.cause ? CAUSES[result.cause] : 'Run over'}</p>
                 <p className="mt-2 font-display text-6xl font-bold leading-none">{result.score}</p>
                 <p className="mt-1 text-sm text-muted">{result.score === 1 ? 'gap' : 'gaps'}</p>
                 {result.outcome.newBest && result.score > 0 && (
-                  <p className="mt-2 inline-block rounded-full bg-firefly-glow px-3 py-0.5 text-sm font-bold text-[#10302a]">New best!</p>
+                  <p className="mt-2 inline-block rounded-md bg-firefly-glow px-3 py-0.5 text-sm font-bold text-[#10302a]">New best!</p>
                 )}
                 <dl className="mt-4 grid grid-cols-3 gap-2 text-sm">
                   {[
@@ -201,7 +203,7 @@ export const PondGame: React.FC<PondGameProps> = ({ title, seed, daily, showDail
                     ['Fireflies', result.flies],
                     ['Pads', result.pads],
                   ].map(([k, v]) => (
-                    <div key={k} className="rounded-2xl bg-pond-2 py-2">
+                    <div key={k} className="rounded-lg bg-pond-2 py-2">
                       <dt className="text-xs text-muted">{k}</dt>
                       <dd className="font-display text-lg font-bold">{v}</dd>
                     </div>
@@ -214,7 +216,7 @@ export const PondGame: React.FC<PondGameProps> = ({ title, seed, daily, showDail
                 )}
                 {result.outcome.newFrogs.map((f) => (
                   <p key={f.id} className="mt-3 text-sm font-bold text-lotus">
-                    🐸 {f.name} unlocked! Pick a frog on the right.
+                    🐸 {f.name} unlocked! Pick it under Your frog.
                   </p>
                 ))}
                 <div className="mt-4 flex justify-center gap-2">
@@ -247,7 +249,7 @@ export const PondGame: React.FC<PondGameProps> = ({ title, seed, daily, showDail
           </div>
           {showDailyLink && <TodayLine />}
           {daily && (
-            <p className="col-span-2 rounded-2xl bg-pond-2 px-3 py-2 text-sm text-ink-2">
+            <p className="col-span-2 rounded-lg bg-pond-2 px-3 py-2 text-sm text-ink-2">
               Daily pond #{daily.number} · goal <strong className="text-ink">{daily.goal}</strong> gaps
               {(stats.daily.best[daily.key] ?? 0) >= daily.goal && ' · done ✅'}
             </p>
@@ -274,8 +276,8 @@ export const PondGame: React.FC<PondGameProps> = ({ title, seed, daily, showDail
                   disabled={locked}
                   onClick={() => updateSettings({ frog: f.id })}
                   title={locked ? `${f.name}: catch ${f.cost} fireflies in total to unlock` : f.name}
-                  className={`relative flex aspect-square min-h-[48px] min-w-[48px] items-center justify-center rounded-2xl border transition-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-firefly ${
-                    active ? 'border-firefly bg-pond-2 shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-firefly-glow)_35%,transparent)]' : 'border-rim hover:-translate-y-0.5'
+                  className={`relative flex aspect-square min-h-[48px] min-w-[48px] items-center justify-center rounded-lg border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-firefly ${
+                    active ? 'border-firefly bg-pond-2' : 'border-rim'
                   } ${locked ? 'opacity-45' : ''}`}
                   aria-label={locked ? `${f.name}, locked, ${f.cost} fireflies` : `${f.name}, unlocked`}
                 >

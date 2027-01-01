@@ -15,7 +15,7 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
     <div className="flex min-h-screen flex-col">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-leaf focus:text-ink focus:px-5 focus:py-2.5 focus:shadow-xl focus:ring-2 focus:ring-firefly font-bold transition-transform"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-leaf focus:text-ink focus:px-5 focus:py-2.5 focus:ring-2 focus:ring-firefly font-bold transition-transform"
       >
         Skip to main content
       </a>

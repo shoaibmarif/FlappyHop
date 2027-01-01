@@ -9,7 +9,7 @@ import { HEADER_LINKS, INFO_LINKS, LEARN_LINKS, PLAY_LINKS } from './nav';
 import { useApp } from '../../context/AppContext';
 
 const iconBtn =
-  'flex h-11 w-11 items-center justify-center rounded-full text-ink-2 transition-colors hover:bg-leaf hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-firefly';
+  'flex h-11 w-11 items-center justify-center rounded-lg text-ink-2 transition-colors hover:bg-leaf hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-firefly';
 
 export const Header: React.FC = () => {
   const { openModal, isDark, toggleTheme, stats } = useApp();
@@ -30,7 +30,7 @@ export const Header: React.FC = () => {
   }, [menuOpen]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-rim bg-pond/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-rim bg-pond">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-3 sm:px-6">
         <Logo />
         <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
@@ -41,8 +41,8 @@ export const Header: React.FC = () => {
                 key={l.to}
                 href={l.to}
                 aria-current={isActive ? 'page' : undefined}
-                className={`rounded-full px-4 py-2 font-display font-medium transition-colors ${
-                  isActive ? 'bg-leaf text-ink shadow-sm' : 'text-ink-2 hover:text-ink'
+                className={`rounded-md px-4 py-2 font-display font-medium transition-colors ${
+                  isActive ? 'bg-pond-2 text-ink' : 'text-ink-2 hover:text-ink'
                 }`}
               >
                 {l.label}
@@ -53,11 +53,11 @@ export const Header: React.FC = () => {
         <div className="flex items-center gap-1">
           <Link
             href="/stats"
-            className="chip !h-10 hover:!border-muted"
+            className="chip !h-10 max-[419px]:!hidden hover:!border-muted"
             title="Fireflies caught in total"
             aria-label={`${stats.totalFlies} fireflies. View your stats`}
           >
-            <span className="h-2 w-2 rounded-full bg-firefly-glow shadow-[0_0_8px_var(--color-firefly-glow)]" aria-hidden="true" />
+            <span className="h-2 w-2 rounded-full bg-firefly-glow" aria-hidden="true" />
             <span suppressHydrationWarning>{stats.totalFlies.toLocaleString('en-US')}</span>
           </Link>
           <button
@@ -110,8 +110,8 @@ export const Header: React.FC = () => {
                     href={l.to}
                     onClick={() => setMenuOpen(false)}
                     aria-current={isActive ? 'page' : undefined}
-                    className={`block rounded-2xl border px-4 py-3 font-display font-medium min-h-[44px] flex items-center ${
-                      isActive ? 'border-firefly bg-leaf text-ink shadow-sm' : 'border-rim bg-leaf/60 text-ink-2 hover:bg-leaf'
+                    className={`block rounded-lg border px-4 py-3 font-display font-medium min-h-[44px] flex items-center ${
+                      isActive ? 'border-firefly bg-leaf text-ink' : 'border-rim bg-leaf text-ink-2 hover:bg-leaf'
                     }`}
                   >
                     {l.label}
